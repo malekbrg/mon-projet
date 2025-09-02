@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/bg">
+        <file>mainbg.png</file>
+    </qresource>
+</RCC>

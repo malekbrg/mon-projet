@@ -1,0 +1,15 @@
+debug/connection.o
+debug/eventdialog.o
+debug/livreur.o
+debug/main.o
+debug/mainwindow.o
+debug/statlivreur.o
+debug/statlivreurvehiculelinechart.o
+debug/statvehicule.o
+debug/vehicule.o
+debug/qrc_images.o
+debug/moc_eventdialog.o
+debug/moc_mainwindow.o
+debug/moc_statlivreur.o
+debug/moc_statlivreurvehiculelinechart.o
+debug/moc_statvehicule.o

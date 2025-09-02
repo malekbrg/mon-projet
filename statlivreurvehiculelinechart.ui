@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StatLivreurVehiculeLineChart</class>
+ <widget class="QDialog" name="StatLivreurVehiculeLineChart">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1041</width>
+    <height>618</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <widget class="QListWidget" name="listWidgetLivreurs">
+   <property name="geometry">
+    <rect>
+     <x>730</x>
+     <y>10</y>
+     <width>301</width>
+     <height>601</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QListWidget {
+    background: transparent;   /* Make background transparent */
+    border: none;              /* Remove border */
+}
+
+QListWidget::item {
+    color: blue;               /* Text color for each item */
+}
+
+QListWidget::item:selected {
+    background: rgba(0, 0, 255, 50); /* Light blue selection */
+    color: blue;
+}
+
+QListWidget::item:hover {
+    background: rgba(0, 0, 255, 20); /* Optional: subtle hover effect */
+}
+</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="labelChart">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>10</y>
+     <width>711</width>
+     <height>591</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

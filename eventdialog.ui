@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EventDialog</class>
+ <widget class="QDialog" name="EventDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>764</width>
+    <height>366</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <widget class="QCalendarWidget" name="calendarWidget">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>10</y>
+     <width>421</width>
+     <height>301</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QListWidget" name="eventListWidget">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>10</y>
+     <width>311</width>
+     <height>301</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QListWidget {
+    background: transparent;   /* Make background transparent */
+    border: none;              /* Remove border */
+}
+
+QListWidget::item {
+    color: blue;               /* Text color for each item */
+}
+
+QListWidget::item:selected {
+    background: rgba(0, 0, 255, 50); /* Light blue selection */
+    color: blue;
+}
+
+QListWidget::item:hover {
+    background: rgba(0, 0, 255, 20); /* Optional: subtle hover effect */
+}
+</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_addEvent">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>320</y>
+     <width>361</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+   </property>
+   <property name="text">
+    <string>Add Event</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_deleteEvent">
+   <property name="geometry">
+    <rect>
+     <x>380</x>
+     <y>320</y>
+     <width>371</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+   </property>
+   <property name="text">
+    <string>Delete Event</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

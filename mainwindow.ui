@@ -1,0 +1,1434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1156</width>
+    <height>708</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QListWidget" name="listWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>300</y>
+      <width>151</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* QListWidget with white rows */
+QListWidget {
+    background-color: white;       /* Background of the widget */
+    border: 2px solid #3498db;     /* Blue border */
+    border-radius: 6px;
+    padding: 4px;
+    font-size: 14px;
+}
+
+QListWidget::item {
+    background-color: white;       /* Each row is white */
+    color: #3498db;                /* Blue text for livreur names */
+    padding: 6px 8px;
+    border-bottom: 1px solid #dcdcdc; /* Subtle separation between rows */
+}
+
+QListWidget::item:selected {
+    background-color: #5dade2;     /* Blue selection */
+    color: white;                  /* White text when selected */
+}
+
+QListWidget::item:hover {
+    background-color: rgba(52, 152, 219, 30); /* Slight blue hover effect */
+}
+</string>
+    </property>
+    <item>
+     <property name="text">
+      <string>Vehicule</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>Livreur</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>30</y>
+      <width>951</width>
+      <height>631</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QStackedWidget {
+    background-color: transparent;
+    border: none;
+}</string>
+    </property>
+    <property name="currentIndex">
+     <number>1</number>
+    </property>
+    <widget class="QWidget" name="Vehicule">
+     <property name="styleSheet">
+      <string notr="true">QWidget {
+    background-color: transparent;
+}</string>
+     </property>
+     <widget class="QTableView" name="tableView">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>40</y>
+        <width>611</width>
+        <height>381</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QTableView rows with white background */
+QTableView {
+    background-color: white;                  /* Rows background */
+    gridline-color: #dcdcdc;                  /* Light gray grid lines */
+    border: 1px solid #3498db;                /* Blue border around table */
+    selection-background-color: #5dade2;      /* Blue selection highlight */
+    selection-color: white;                    /* White text when selected */
+    font-size: 14px;
+}
+
+QHeaderView::section {
+    background-color: #3498db;   /* Header background */
+    color: white;                /* Header text color */
+    padding: 4px;
+    border: none;
+    font-weight: bold;
+}
+
+QTableView::item {
+    background-color: white;      /* Ensures each row is white */
+    border-bottom: 1px solid #dcdcdc; /* subtle row separation */
+}
+
+QTableView::item:selected {
+    background-color: #5dade2;    /* Keep selection highlight */
+    color: white;
+}
+</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>120</y>
+        <width>221</width>
+        <height>232</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QLineEdit" name="idv">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Identifiant Vehicule</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="marque">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Marque</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="modele">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Modele</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="matricule">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Matricule</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="idlivreur">
+         <property name="styleSheet">
+          <string notr="true">QComboBox {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px; /* Space inside the combo box */
+    background-color: white; /* Background color */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+     /* Minimum width of the combo box */
+}
+
+QComboBox::drop-down {
+    border: none; /* Remove the default dropdown button border */
+    subcontrol-origin: padding; /* Position of the dropdown button */
+    subcontrol-position: right; /* Position of the dropdown button */
+    background-color: transparent; /* Background color of the dropdown button */
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Replace with your arrow image */
+    width: 12px; /* Width of the arrow image */
+    height: 12px; /* Height of the arrow image */
+}
+
+QComboBox::down-arrow:on {
+    top: 1px; /* Adjust the position when the dropdown is active */
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc; /* Border color of the dropdown list */
+    background-color: white; /* Background color of the dropdown list */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+    outline: none; /* Remove focus border */
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px; /* Space around each item in the dropdown list */
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: lightblue; /* Background color of selected item in the dropdown list */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Nom Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="styleSheet">
+          <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+         </property>
+         <property name="text">
+          <string>Admission Date</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDateEdit" name="dateEdit"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>65</x>
+        <y>360</y>
+        <width>211</width>
+        <height>46</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QPushButton" name="ajouter">
+         <property name="styleSheet">
+          <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+         </property>
+         <property name="text">
+          <string>Ajouter</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="modifier">
+         <property name="styleSheet">
+          <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+         </property>
+         <property name="text">
+          <string>Modifier</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QPushButton" name="pushButton">
+      <property name="geometry">
+       <rect>
+        <x>745</x>
+        <y>532</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Statistique</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_rech">
+      <property name="geometry">
+       <rect>
+        <x>745</x>
+        <y>495</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Recherche</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox_rech">
+      <property name="geometry">
+       <rect>
+        <x>465</x>
+        <y>493</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px; /* Space inside the combo box */
+    background-color: white; /* Background color */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+     /* Minimum width of the combo box */
+}
+
+QComboBox::drop-down {
+    border: none; /* Remove the default dropdown button border */
+    subcontrol-origin: padding; /* Position of the dropdown button */
+    subcontrol-position: right; /* Position of the dropdown button */
+    background-color: transparent; /* Background color of the dropdown button */
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Replace with your arrow image */
+    width: 12px; /* Width of the arrow image */
+    height: 12px; /* Height of the arrow image */
+}
+
+QComboBox::down-arrow:on {
+    top: 1px; /* Adjust the position when the dropdown is active */
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc; /* Border color of the dropdown list */
+    background-color: white; /* Background color of the dropdown list */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+    outline: none; /* Remove focus border */
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px; /* Space around each item in the dropdown list */
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: lightblue; /* Background color of selected item in the dropdown list */
+}</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Marque</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Matricule</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Modele</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>339</x>
+        <y>499</y>
+        <width>121</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+      </property>
+      <property name="text">
+       <string>Recherche par :</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit">
+      <property name="geometry">
+       <rect>
+        <x>580</x>
+        <y>494</y>
+        <width>162</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_2">
+      <property name="geometry">
+       <rect>
+        <x>770</x>
+        <y>430</y>
+        <width>161</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Rafraishir</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>540</y>
+        <width>51</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+      </property>
+      <property name="text">
+       <string>Tri :</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox_tri">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>532</y>
+        <width>271</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px; /* Space inside the combo box */
+    background-color: white; /* Background color */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+     /* Minimum width of the combo box */
+}
+
+QComboBox::drop-down {
+    border: none; /* Remove the default dropdown button border */
+    subcontrol-origin: padding; /* Position of the dropdown button */
+    subcontrol-position: right; /* Position of the dropdown button */
+    background-color: transparent; /* Background color of the dropdown button */
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Replace with your arrow image */
+    width: 12px; /* Width of the arrow image */
+    height: 12px; /* Height of the arrow image */
+}
+
+QComboBox::down-arrow:on {
+    top: 1px; /* Adjust the position when the dropdown is active */
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc; /* Border color of the dropdown list */
+    background-color: white; /* Background color of the dropdown list */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+    outline: none; /* Remove focus border */
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px; /* Space around each item in the dropdown list */
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: lightblue; /* Background color of selected item in the dropdown list */
+}</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>date enregistrement croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>date enregistrement Decroissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>identifiant croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>identifiant Decroissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>marque croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>marque Decroissant</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QPushButton" name="pushButton_pdf">
+      <property name="geometry">
+       <rect>
+        <x>680</x>
+        <y>570</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>PDF</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_pdf">
+      <property name="geometry">
+       <rect>
+        <x>510</x>
+        <y>570</y>
+        <width>162</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_5">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>500</y>
+        <width>181</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Historique</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="livreur">
+     <property name="styleSheet">
+      <string notr="true">QWidget {
+    background-color: transparent;
+}</string>
+     </property>
+     <widget class="QWidget" name="layoutWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>50</x>
+        <y>110</y>
+        <width>221</width>
+        <height>232</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLineEdit" name="idl">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Identifiant Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="nom">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Nom Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="prenom">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>Prenom Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="email">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>E-mail Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="num">
+         <property name="styleSheet">
+          <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>N°Tel Livreur</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_6">
+         <property name="styleSheet">
+          <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+         </property>
+         <property name="text">
+          <string>Date embauche</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDateEdit" name="dateEdit_2"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QPushButton" name="pushButton_refresh">
+      <property name="geometry">
+       <rect>
+        <x>760</x>
+        <y>420</y>
+        <width>161</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Rafraishir</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_rech_2">
+      <property name="geometry">
+       <rect>
+        <x>735</x>
+        <y>485</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Recherche</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_pdf_2">
+      <property name="geometry">
+       <rect>
+        <x>670</x>
+        <y>560</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>PDF</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_pdf_2">
+      <property name="geometry">
+       <rect>
+        <x>500</x>
+        <y>560</y>
+        <width>162</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>528</y>
+        <width>51</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+      </property>
+      <property name="text">
+       <string>Tri :</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_4">
+      <property name="geometry">
+       <rect>
+        <x>735</x>
+        <y>522</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Statistique</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox_rech_2">
+      <property name="geometry">
+       <rect>
+        <x>455</x>
+        <y>483</y>
+        <width>111</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px; /* Space inside the combo box */
+    background-color: white; /* Background color */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+     /* Minimum width of the combo box */
+}
+
+QComboBox::drop-down {
+    border: none; /* Remove the default dropdown button border */
+    subcontrol-origin: padding; /* Position of the dropdown button */
+    subcontrol-position: right; /* Position of the dropdown button */
+    background-color: transparent; /* Background color of the dropdown button */
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Replace with your arrow image */
+    width: 12px; /* Width of the arrow image */
+    height: 12px; /* Height of the arrow image */
+}
+
+QComboBox::down-arrow:on {
+    top: 1px; /* Adjust the position when the dropdown is active */
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc; /* Border color of the dropdown list */
+    background-color: white; /* Background color of the dropdown list */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+    outline: none; /* Remove focus border */
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px; /* Space around each item in the dropdown list */
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: lightblue; /* Background color of selected item in the dropdown list */
+}</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Nom</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Prenom</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Email</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QComboBox" name="comboBox_tri_2">
+      <property name="geometry">
+       <rect>
+        <x>460</x>
+        <y>522</y>
+        <width>271</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px; /* Space inside the combo box */
+    background-color: white; /* Background color */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+     /* Minimum width of the combo box */
+}
+
+QComboBox::drop-down {
+    border: none; /* Remove the default dropdown button border */
+    subcontrol-origin: padding; /* Position of the dropdown button */
+    subcontrol-position: right; /* Position of the dropdown button */
+    background-color: transparent; /* Background color of the dropdown button */
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Replace with your arrow image */
+    width: 12px; /* Width of the arrow image */
+    height: 12px; /* Height of the arrow image */
+}
+
+QComboBox::down-arrow:on {
+    top: 1px; /* Adjust the position when the dropdown is active */
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc; /* Border color of the dropdown list */
+    background-color: white; /* Background color of the dropdown list */
+    selection-background-color: lightblue; /* Background color of selected item */
+    selection-color: black; /* Text color of selected item */
+    outline: none; /* Remove focus border */
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px; /* Space around each item in the dropdown list */
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: lightblue; /* Background color of selected item in the dropdown list */
+}</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>date embauche croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>date embauche decroissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>nom croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>nom decroissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>email croissant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>email decroissant</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_rech_2">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>484</y>
+        <width>162</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QLineEdit */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 200); /* Slightly transparent white */
+    border: 2px solid #3498db;                  /* Blue border */
+    border-radius: 6px;
+    padding: 4px 8px;
+    selection-background-color: #5dade2;        /* Highlight text in blue */
+    color: #2c3e50;                             /* Dark text color */
+}
+
+QLineEdit:focus {
+    border: 2px solid #2980b9;                  /* Darker blue when focused */
+}</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>350</y>
+        <width>211</width>
+        <height>46</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QPushButton" name="ajouter_2">
+         <property name="styleSheet">
+          <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+         </property>
+         <property name="text">
+          <string>Ajouter</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="modifier_2">
+         <property name="styleSheet">
+          <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+         </property>
+         <property name="text">
+          <string>Modifier</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QTableView" name="tableView_2">
+      <property name="geometry">
+       <rect>
+        <x>310</x>
+        <y>30</y>
+        <width>611</width>
+        <height>381</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QTableView rows with white background */
+QTableView {
+    background-color: white;                  /* Rows background */
+    gridline-color: #dcdcdc;                  /* Light gray grid lines */
+    border: 1px solid #3498db;                /* Blue border around table */
+    selection-background-color: #5dade2;      /* Blue selection highlight */
+    selection-color: white;                    /* White text when selected */
+    font-size: 14px;
+}
+
+QHeaderView::section {
+    background-color: #3498db;   /* Header background */
+    color: white;                /* Header text color */
+    padding: 4px;
+    border: none;
+    font-weight: bold;
+}
+
+QTableView::item {
+    background-color: white;      /* Ensures each row is white */
+    border-bottom: 1px solid #dcdcdc; /* subtle row separation */
+}
+
+QTableView::item:selected {
+    background-color: #5dade2;    /* Keep selection highlight */
+    color: white;
+}
+</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>329</x>
+        <y>489</y>
+        <width>121</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 75 italic 12pt &quot;Georgia&quot;;
+color:black;</string>
+      </property>
+      <property name="text">
+       <string>Recherche par :</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_3">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>513</y>
+        <width>161</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* QPushButton */
+QPushButton {
+    background-color: #3498db;    /* Blue button */
+    color: white;                 /* White text */
+    border-radius: 8px;           /* Rounded corners */
+    padding: 6px 12px;            /* Vertical &amp; horizontal padding */
+    font-weight: bold;
+    border: 2px solid #2980b9;    /* Slight border for depth */
+}
+
+QPushButton:hover {
+    background-color: #5dade2;    /* Lighter blue on hover */
+}
+
+QPushButton:pressed {
+    background-color: #2e86c1;    /* Darker blue when clicked */
+}</string>
+      </property>
+      <property name="text">
+       <string>Calander</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="label_7">
+    <property name="geometry">
+     <rect>
+      <x>-580</x>
+      <y>-50</y>
+      <width>1921</width>
+      <height>771</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-image: url(:/bg/mainbg.png);</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <zorder>label_7</zorder>
+   <zorder>stackedWidget</zorder>
+   <zorder>listWidget</zorder>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1156</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
